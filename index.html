@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Superlatives – -est and most</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue: #2196F3;
+  --blue-light: #E3F2FD;
+  --green: #4CAF50;
+  --green-light: #E8F5E9;
+  --orange: #FF9800;
+  --orange-light: #FFF3E0;
+  --purple: #9C27B0;
+  --purple-light: #F3E5F5;
+  --teal: #009688;
+  --teal-light: #E0F2F1;
+  --red: #F44336;
+  --yellow: #FFC107;
+  --white: #fff;
+  --bg: #F0F7FF;
+  --text: #1a1a2e;
+  --radius: 16px;
+  --shadow: 0 4px 18px rgba(33,150,243,0.13);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── Header ── */
+.hero {
+  background: linear-gradient(135deg, #1565C0 0%, #42A5F5 60%, #80DEEA 100%);
+  padding: 32px 20px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '🌟⭐✨🌟⭐✨🌟';
+  position: absolute; top: 8px; left: 0; right: 0;
+  font-size: 22px; letter-spacing: 8px; opacity: .25;
+}
+.hero h1 {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  color: #fff;
+  text-shadow: 2px 3px 8px rgba(0,0,0,.25);
+  letter-spacing: 1px;
+}
+.hero p { color: #E3F2FD; font-size: 1.05rem; margin-top: 6px; font-weight: 600; }
+
+/* ── Tabs ── */
+.tabs {
+  display: flex; gap: 0;
+  background: #fff;
+  border-bottom: 3px solid #E3F2FD;
+  position: sticky; top: 0; z-index: 100;
+  overflow-x: auto;
+}
+.tab-btn {
+  flex: 1; min-width: 100px;
+  padding: 14px 10px;
+  border: none; background: transparent;
+  font-family: 'Nunito', sans-serif;
+  font-size: .92rem; font-weight: 800;
+  color: #90A4AE; cursor: pointer;
+  border-bottom: 4px solid transparent;
+  transition: all .2s; white-space: nowrap;
+}
+.tab-btn.active { color: var(--blue); border-bottom-color: var(--blue); background: #E3F2FD44; }
+.tab-btn:hover:not(.active) { color: var(--blue); background: #F0F7FF; }
+
+/* ── Sections ── */
+.section { display: none; padding: 24px 16px; max-width: 820px; margin: 0 auto; }
+.section.active { display: block; }
+
+/* ── Grammar Note ── */
+.grammar-box {
+  background: linear-gradient(135deg, #E3F2FD, #E8EAF6);
+  border-left: 5px solid var(--blue);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 22px;
+}
+.grammar-box h3 {
+  font-family: 'Fredoka One', cursive;
+  color: var(--blue); font-size: 1.2rem; margin-bottom: 10px;
+}
+.rule-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.rule-table th {
+  background: var(--blue); color: #fff;
+  padding: 8px 12px; text-align: left; font-size: .88rem;
+  border-radius: 8px 8px 0 0;
+}
+.rule-table td { padding: 8px 12px; border-bottom: 1px solid #BBDEFB; font-size: .9rem; }
+.rule-table tr:last-child td { border-bottom: none; }
+.rule-table tr:nth-child(even) td { background: #fff5; }
+.sup-word {
+  background: linear-gradient(90deg,#2196F3,#42A5F5);
+  color: #fff; padding: 2px 8px; border-radius: 20px;
+  font-weight: 800; font-size: .95rem;
+}
+
+/* ── Sentence Cards ── */
+.sentence-card {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  display: flex; align-items: flex-start; gap: 14px;
+  border-left: 5px solid var(--blue);
+  transition: transform .15s;
+}
+.sentence-card:hover { transform: translateY(-2px); }
+.sentence-card .num {
+  background: var(--blue); color: #fff;
+  font-family: 'Fredoka One', cursive;
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; flex-shrink: 0;
+}
+.sentence-card .content { flex: 1; }
+.sentence-card .en { font-size: 1.05rem; font-weight: 700; line-height: 1.5; }
+.sentence-card .vi {
+  font-size: .88rem; color: #5C6BC0; margin-top: 4px;
+  display: none; font-style: italic;
+}
+.sentence-card .vi.show { display: block; }
+.highlight {
+  background: linear-gradient(90deg,#FFF9C4,#FFFDE7);
+  border: 2px solid var(--yellow);
+  border-radius: 8px; padding: 1px 7px;
+  font-weight: 900; color: #E65100;
+  display: inline-block; cursor: pointer;
+  transition: all .15s;
+}
+.highlight:hover { background: var(--yellow); transform: scale(1.06); }
+
+/* ── Audio Button ── */
+.audio-btn {
+  background: linear-gradient(135deg,#42A5F5,#1565C0);
+  border: none; border-radius: 30px;
+  color: #fff; cursor: pointer;
+  padding: 6px 14px; font-size: .82rem;
+  font-weight: 700; font-family: 'Nunito',sans-serif;
+  display: inline-flex; align-items: center; gap: 5px;
+  margin-top: 8px; transition: all .15s;
+  box-shadow: 0 2px 8px rgba(33,150,243,.3);
+}
+.audio-btn:hover { transform: scale(1.05); box-shadow: 0 4px 14px rgba(33,150,243,.4); }
+.audio-btn:active { transform: scale(.97); }
+.audio-btn .icon { font-size: 1rem; }
+
+/* ── VI Toggle ── */
+.vi-toggle {
+  background: linear-gradient(135deg,#7C4DFF,#B39DDB);
+  border: none; border-radius: 30px; color: #fff;
+  padding: 8px 18px; font-size: .88rem; font-weight: 800;
+  font-family: 'Nunito',sans-serif; cursor: pointer;
+  margin-bottom: 18px; transition: all .2s;
+  display: flex; align-items: center; gap: 6px;
+}
+.vi-toggle:hover { transform: scale(1.04); }
+
+/* ── Dictionary Modal ── */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,.45); z-index: 1000;
+  align-items: center; justify-content: center;
+}
+.modal-overlay.show { display: flex; }
+.modal {
+  background: #fff; border-radius: 20px; padding: 26px 28px;
+  max-width: 400px; width: 90%; position: relative;
+  box-shadow: 0 8px 40px rgba(0,0,0,.25);
+  animation: popIn .2s ease;
+}
+@keyframes popIn { from { transform: scale(.88); opacity:0; } to { transform: scale(1); opacity:1; } }
+.modal-close {
+  position: absolute; top: 12px; right: 14px;
+  background: #EF5350; color: #fff; border: none;
+  border-radius: 50%; width: 30px; height: 30px;
+  font-size: 1.1rem; cursor: pointer; font-weight: 800;
+}
+.dict-word { font-family: 'Fredoka One', cursive; font-size: 1.6rem; color: var(--blue); }
+.dict-pos { background: var(--orange); color:#fff; border-radius:20px; padding:2px 10px; font-size:.8rem; font-weight:800; margin-left:8px; }
+.dict-ipa { color: #888; font-size:.95rem; margin:4px 0 8px; }
+.dict-meaning { font-size:1rem; font-weight:700; margin-bottom:6px; }
+.dict-example { font-style:italic; color:#555; font-size:.9rem; background:#F5F5F5; padding:8px 12px; border-radius:10px; }
+.dict-img { height: 140px; max-height:140px; object-fit:cover; border-radius:12px; margin-top:10px; }
+.dict-audio-btn { margin-top:10px; }
+
+/* ── Fill-in section ── */
+.fill-card {
+  background: #fff; border-radius: var(--radius);
+  padding: 18px 20px; margin-bottom: 14px;
+  box-shadow: var(--shadow); border-left: 5px solid var(--teal);
+}
+.fill-card .en { font-size: 1rem; font-weight: 700; line-height: 2; }
+.fill-card .vi { font-size: .87rem; color: #5C6BC0; margin-top:4px; display:none; font-style:italic; }
+.fill-card .vi.show { display: block; }
+.fill-input {
+  border: 2px solid #B0BEC5; border-radius: 8px;
+  padding: 3px 10px; font-size: 1rem; font-weight: 700;
+  font-family: 'Nunito',sans-serif;
+  width: 160px; text-align: center;
+  transition: border .2s;
+  color: #1a1a2e;
+}
+.fill-input:focus { outline: none; border-color: var(--teal); }
+.fill-input.correct { border-color: var(--green); background: #E8F5E9; color: #2E7D32; }
+.fill-input.wrong { border-color: var(--red); background: #FFEBEE; color: var(--red); }
+.hint { font-size:.8rem; color:#78909C; font-weight:600; }
+
+.check-btn {
+  background: linear-gradient(135deg,#4CAF50,#81C784);
+  border: none; border-radius: 30px; color: #fff;
+  padding: 10px 26px; font-size: 1rem; font-weight: 800;
+  font-family: 'Nunito',sans-serif; cursor: pointer;
+  margin-top: 14px; transition: all .2s;
+  box-shadow: 0 3px 10px rgba(76,175,80,.35);
+}
+.check-btn:hover { transform: scale(1.05); }
+.reset-btn {
+  background: linear-gradient(135deg,#FF7043,#FFAB91);
+  border: none; border-radius: 30px; color: #fff;
+  padding: 10px 22px; font-size: 1rem; font-weight: 800;
+  font-family: 'Nunito',sans-serif; cursor: pointer;
+  margin-top: 14px; margin-left:10px; transition: all .2s;
+}
+.reset-btn:hover { transform: scale(1.05); }
+.score-badge {
+  display: inline-block;
+  background: linear-gradient(135deg,#FFC107,#FF8F00);
+  color: #fff; border-radius: 20px;
+  padding: 6px 18px; font-weight: 900; font-size:1rem;
+  margin-top: 12px; display:none;
+}
+
+/* ── Part 3 ── */
+.p3-card {
+  background: #fff; border-radius: var(--radius);
+  padding: 18px 20px; margin-bottom: 14px;
+  box-shadow: var(--shadow); border-left: 5px solid var(--purple);
+}
+.p3-card .en { font-size:1rem; font-weight:700; line-height:2; }
+.p3-card .vi { font-size:.87rem; color:#7B1FA2; display:none; font-style:italic; margin-top:4px; }
+.p3-card .vi.show { display:block; }
+
+/* ── Penguin images strip ── */
+.penguin-strip {
+  display: flex; gap: 12px; margin-bottom: 20px;
+  justify-content: center; flex-wrap: wrap;
+}
+.penguin-card {
+  background: #fff; border-radius: 14px;
+  padding: 12px 16px; text-align: center;
+  box-shadow: var(--shadow); flex: 1; min-width: 120px; max-width: 180px;
+}
+.penguin-card .emoji { font-size: 2.8rem; }
+.penguin-card .name { font-family:'Fredoka One',cursive; color:var(--blue); font-size:1.05rem; margin-top:4px; }
+.penguin-card .desc { font-size:.78rem; color:#78909C; margin-top:2px; }
+
+/* ── Tooltip clickable words ── */
+.dict-link {
+  cursor: pointer;
+  border-bottom: 2px dashed var(--teal);
+  color: var(--teal);
+  font-weight: 800;
+  transition: all .15s;
+}
+.dict-link:hover { color: var(--blue); background: var(--teal-light); border-radius:4px; padding:0 2px; }
+
+/* scrollbar */
+::-webkit-scrollbar { width:6px; height:6px; }
+::-webkit-scrollbar-thumb { background:#90CAF9; border-radius:10px; }
+
+.section-title {
+  font-family:'Fredoka One',cursive;
+  font-size:1.6rem; color:var(--blue);
+  margin-bottom:16px;
+  display:flex; align-items:center; gap:8px;
+}
+.tag {
+  font-family:'Fredoka One',cursive;
+  background: var(--orange); color:#fff;
+  border-radius: 20px; padding: 3px 14px; font-size:.85rem;
+  margin-left:6px;
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>⭐ Superlatives: -est &amp; most</h1>
+  <p>The BEST, the MOST AMAZING English lesson! 🐧</p>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('p1')">📖 Part 1<br><small>Sentences</small></button>
+  <button class="tab-btn" onclick="showTab('p2')">✍️ Part 2<br><small>Penguins</small></button>
+  <button class="tab-btn" onclick="showTab('p3')">🔍 Part 3<br><small>Look &amp; Write</small></button>
+</div>
+
+<!-- ════════════════════════════════ PART 1 ════════════════════════════════ -->
+<div id="p1" class="section active">
+  <div class="section-title">📖 Part 1 – Read the sentences <span class="tag">Superlatives</span></div>
+
+  <!-- Grammar note -->
+  <div class="grammar-box">
+    <h3>📝 Grammar Notes – Superlatives</h3>
+    <table class="rule-table">
+      <tr>
+        <th>Type</th><th>Rule</th><th>Example</th>
+      </tr>
+      <tr>
+        <td>1 syllable</td>
+        <td>the + adj + <b>-est</b></td>
+        <td>tall → <span class="sup-word">the tallest</span> &nbsp; great → <span class="sup-word">the greatest</span></td>
+      </tr>
+      <tr>
+        <td>2 syllables ending in <b>-y</b></td>
+        <td>y → <b>i</b> + <b>-est</b></td>
+        <td>funny → <span class="sup-word">the funniest</span></td>
+      </tr>
+      <tr>
+        <td>2+ syllables</td>
+        <td><b>the most</b> + adj</td>
+        <td>famous → <span class="sup-word">the most famous</span> &nbsp; popular → <span class="sup-word">the most popular</span></td>
+      </tr>
+    </table>
+    <div style="margin-top:10px; font-size:.88rem; color:#1565C0; font-weight:700;">
+      💡 Lưu ý: Superlative dùng khi so sánh 3 người/vật trở lên. Luôn dùng <b>"the"</b> trước superlative!
+    </div>
+  </div>
+
+  <button class="vi-toggle" onclick="toggleVI('p1')" id="vi-btn-p1">🇻🇳 Bật tiếng Việt</button>
+
+  <!-- Sentences -->
+  <div id="p1-sentences"></div>
+</div>
+
+<!-- ════════════════════════════════ PART 2 ════════════════════════════════ -->
+<div id="p2" class="section">
+  <div class="section-title">✍️ Part 2 – Read &amp; Write <span class="tag">Penguins</span></div>
+
+  <div class="penguin-strip">
+    <div class="penguin-card">
+      <div class="emoji">🐧</div>
+      <div class="name">Emperor</div>
+      <div class="desc">Biggest of all</div>
+    </div>
+    <div class="penguin-card">
+      <div class="emoji">🐧</div>
+      <div class="name">Rockhopper</div>
+      <div class="desc">Funny hair / small</div>
+    </div>
+    <div class="penguin-card">
+      <div class="emoji">🐧</div>
+      <div class="name">Adelie</div>
+      <div class="desc">Strong swimmers</div>
+    </div>
+  </div>
+
+  <button class="vi-toggle" onclick="toggleVI('p2')" id="vi-btn-p2">🇻🇳 Bật tiếng Việt</button>
+
+  <div id="p2-sentences"></div>
+
+  <div style="margin-top:16px;">
+    <button class="check-btn" onclick="checkPart2()">✅ Kiểm tra</button>
+    <button class="reset-btn" onclick="resetPart2()">🔄 Làm lại</button>
+    <div class="score-badge" id="score2"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════ PART 3 ════════════════════════════════ -->
+<div id="p3" class="section">
+  <div class="section-title">🔍 Part 3 – Look &amp; Write <span class="tag">About Penguins</span></div>
+
+  <div class="penguin-strip">
+    <div class="penguin-card">
+      <div class="emoji">🐧</div>
+      <div class="name">Rockhopper</div>
+      <div class="desc">funny hair · one of the smallest</div>
+    </div>
+    <div class="penguin-card">
+      <div class="emoji">🐧</div>
+      <div class="name">Emperor</div>
+      <div class="desc">the biggest · the most handsome</div>
+    </div>
+    <div class="penguin-card">
+      <div class="emoji">🐧</div>
+      <div class="name">Adelie</div>
+      <div class="desc">the strongest swimmers · the most talented</div>
+    </div>
+  </div>
+
+  <button class="vi-toggle" onclick="toggleVI('p3')" id="vi-btn-p3">🇻🇳 Bật tiếng Việt</button>
+
+  <div id="p3-sentences"></div>
+
+  <div style="margin-top:16px;">
+    <button class="check-btn" onclick="checkPart3()">✅ Kiểm tra</button>
+    <button class="reset-btn" onclick="resetPart3()">🔄 Làm lại</button>
+    <div class="score-badge" id="score3"></div>
+  </div>
+
+  <!-- Notes -->
+  <div class="grammar-box" style="margin-top:24px; border-left-color:var(--purple); background:linear-gradient(135deg,#F3E5F5,#EDE7F6);">
+    <h3 style="color:var(--purple);">📚 Key Points to Remember</h3>
+    <ul style="padding-left:18px; line-height:2; font-size:.93rem;">
+      <li>Dùng <b>superlative</b> khi so sánh <b>3 người/vật trở lên</b>.</li>
+      <li>Luôn dùng <b>"the"</b> trước superlative. Ví dụ: <b>the tallest</b>, <b>the most popular</b>.</li>
+      <li>Tính từ 1 âm tiết: thêm <b>-est</b> (tall → tallest, big → biggest).</li>
+      <li>Tính từ 2 âm tiết tận cùng bằng <b>-y</b>: đổi <b>y → iest</b> (funny → funniest).</li>
+      <li>Tính từ 2+ âm tiết: dùng <b>most + adjective</b> (famous → most famous).</li>
+      <li><b>one of + the + superlative + plural noun</b>: one of the smallest penguins.</li>
+    </ul>
+    <div style="margin-top:10px; font-size:.9rem; background:#EDE7F6; padding:10px 14px; border-radius:10px;">
+      <b>🎬 Example sentences:</b><br>
+      • The Emperor is <b>the biggest</b> penguin of all.<br>
+      • The Rockhopper is one of <b>the smallest</b> penguins.<br>
+      • Adelie penguins are <b>the most talented</b> swimmers.
+    </div>
+  </div>
+</div>
+
+<!-- ── Dictionary Modal ── -->
+<div class="modal-overlay" id="dictModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeDict()">✕</button>
+    <div class="dict-word" id="dict-word"></div>
+    <div style="margin:4px 0 8px;">
+      <span class="dict-pos" id="dict-pos"></span>
+      <span class="dict-ipa" id="dict-ipa"></span>
+    </div>
+    <div class="dict-meaning" id="dict-meaning"></div>
+    <div class="dict-example" id="dict-example"></div>
+    
+    <button class="audio-btn" id="dict-audio-btn"><span class="icon">🔊</span> Listen</button>
+    <img id="dict-img" class="dict-img" src="" alt="" style="display:none;">
+  </div>
+</div>
+
+<script>
+// ═══════════════════ DATA ═══════════════════
+
+const p1Data = [
+  {
+    en: `I'm <span class="highlight" onclick="openDict('tallest')">the tallest</span> person in my family.`,
+    vi: 'Tôi là người cao nhất trong gia đình.',
+    audio: 'part1/1.wav', tts: "I'm the tallest person in my family."
+  },
+  {
+    en: `He's <span class="highlight" onclick="openDict('greatest')">the greatest</span> soccer player in the world.`,
+    vi: 'Anh ấy là cầu thủ bóng đá vĩ đại nhất thế giới.',
+    audio: 'part1/2.wav', tts: "He's the greatest soccer player in the world."
+  },
+  {
+    en: `She's <span class="highlight" onclick="openDict('funniest')">the funniest</span> girl in our class.`,
+    vi: 'Cô ấy là cô gái hài hước nhất trong lớp chúng tôi.',
+    audio: 'part1/3.wav', tts: "She's the funniest girl in our class."
+  },
+  {
+    en: `It's <span class="highlight" onclick="openDict('most popular')">the most popular</span> show on TV.`,
+    vi: 'Đó là chương trình phổ biến nhất trên truyền hình.',
+    audio: 'part1/4.wav', tts: "It's the most popular show on TV."
+  },
+  {
+    en: `They're <span class="highlight" onclick="openDict('most famous')">the most famous</span> actors in Hollywood.`,
+    vi: 'Họ là những diễn viên nổi tiếng nhất ở Hollywood.',
+    audio: 'part1/5.wav', tts: "They're the most famous actors in Hollywood."
+  }
+];
+
+const p2Data = [
+  {
+    en: `<span class="dict-link" onclick="openDict('penguins')">Penguins</span> are my favorite birds! I think they are <input class="fill-input" data-answer="the friendliest" placeholder="(friendly)"> birds in the world.`,
+    vi: 'Chim cánh cụt là những con chim yêu thích của tôi! Tôi nghĩ chúng là những con chim thân thiện nhất thế giới.',
+    audio: 'part2/1.wav', tts: 'Penguins are my favorite birds! I think they are the friendliest birds in the world.',
+    hint: 'the friendliest'
+  },
+  {
+    en: `There are about 18 species. The <input class="fill-input" data-answer="most famous" placeholder="(famous)"> species are: <span class="dict-link" onclick="openDict('the Emperor')">the Emperor</span>, <span class="dict-link" onclick="openDict('the Rockhopper')">the Rockhopper</span>, and <span class="dict-link" onclick="openDict('the Adelie')">the Adelie</span>.`,
+    vi: 'Có khoảng 18 loài. Các loài nổi tiếng nhất là: Emperor, Rockhopper và Adelie.',
+    audio: 'part2/2.wav', tts: 'There are about 18 species. The most famous species are: the Emperor, the Rockhopper, and the Adelie.',
+    hint: 'most famous'
+  },
+  {
+    en: `<span class="dict-link" onclick="openDict('the Emperor')">The Emperor</span> is <input class="fill-input" data-answer="the biggest" placeholder="(big)"> of all.`,
+    vi: 'Chim cánh cụt Emperor là to nhất trong tất cả.',
+    audio: 'part2/3.wav', tts: 'The Emperor is the biggest of all.',
+    hint: 'the biggest'
+  },
+  {
+    en: `Many people think that Emperor penguins are <input class="fill-input" data-answer="the most handsome" placeholder="(handsome)">, too.`,
+    vi: 'Nhiều người nghĩ rằng chim cánh cụt Emperor cũng là loài đẹp nhất.',
+    audio: 'part2/4.wav', tts: 'Many people think that Emperor penguins are the most handsome, too.',
+    hint: 'the most handsome'
+  },
+  {
+    en: `<span class="dict-link" onclick="openDict('the Adelie')">Adelie</span> penguins are <input class="fill-input" data-answer="the strongest" placeholder="(strong)"> swimmers.`,
+    vi: 'Chim cánh cụt Adelie là những tay bơi mạnh nhất.',
+    audio: 'part2/5.wav', tts: 'Adelie penguins are the strongest swimmers.',
+    hint: 'the strongest'
+  },
+  {
+    en: `They're <input class="fill-input" data-answer="the most talented" placeholder="(talented)">, too.`,
+    vi: 'Chúng cũng là loài tài năng nhất.',
+    audio: 'part2/6.wav', tts: "They're the most talented, too.",
+    hint: 'the most talented'
+  },
+  {
+    en: `They can <span class="dict-link" onclick="openDict('coast downhill')">coast downhill</span> on their stomachs!`,
+    vi: 'Chúng có thể trượt xuống dốc bằng bụng!',
+    audio: 'part2/7.wav', tts: 'They can coast downhill on their stomachs!',
+    hint: null
+  },
+  {
+    en: `But my favorite is <span class="dict-link" onclick="openDict('the Rockhopper')">the Rockhopper</span>. It's one of <input class="fill-input" data-answer="the smallest" placeholder="(small)"> penguins.`,
+    vi: 'Nhưng loài yêu thích của tôi là Rockhopper. Đó là một trong những chú chim cánh cụt nhỏ nhất.',
+    audio: 'part2/8.wav', tts: "But my favorite is the Rockhopper. It's one of the smallest penguins.",
+    hint: 'the smallest'
+  },
+  {
+    en: `It has funny hair. It's <input class="fill-input" data-answer="the cutest" placeholder="(cute)">!`,
+    vi: 'Nó có bộ lông đầu buồn cười. Nó dễ thương nhất!',
+    audio: 'part2/9.wav', tts: "It has funny hair. It's the cutest!",
+    hint: 'the cutest'
+  },
+  {
+    en: `These three penguins were all in the movie Happy Feet. It is <input class="fill-input" data-answer="the most popular" placeholder="(popular)"> movie ever about penguins.`,
+    vi: 'Ba loài chim cánh cụt này đều xuất hiện trong bộ phim Happy Feet. Đây là bộ phim nổi tiếng nhất từ trước đến nay về chim cánh cụt.',
+    audio: 'part2/10.wav', tts: 'These three penguins were all in the movie Happy Feet. It is the most popular movie ever about penguins.',
+    hint: 'the most popular'
+  },
+  {
+    en: `I think it's <input class="fill-input" data-answer="the funniest" placeholder="(funny)"> movie, too!`,
+    vi: 'Tôi nghĩ đây cũng là bộ phim hài hước nhất!',
+    audio: 'part2/11.wav', tts: "I think it's the funniest movie, too!",
+    hint: 'the funniest'
+  }
+];
+
+const p3Data = [
+  {
+    en: `1. The <input class="fill-input" data-answer="Rockhopper" placeholder="?"> penguin has funny hair. It is one of <input class="fill-input" data-answer="the smallest" placeholder="(small)"> penguins. It's the cutest, too.`,
+    vi: '1. Chim cánh cụt Rockhopper có bộ lông đầu buồn cười. Nó là một trong những chú chim cánh cụt nhỏ nhất. Nó cũng dễ thương nhất.',
+    audio: 'part3/1.wav', tts: "The Rockhopper penguin has funny hair. It is one of the smallest penguins. It's the cutest, too."
+  },
+  {
+    en: `2. The biggest penguin of all is the <input class="fill-input" data-answer="Emperor" placeholder="?">. People think it is <input class="fill-input" data-answer="the most handsome" placeholder="(handsome)">, too.`,
+    vi: '2. Chú chim cánh cụt to nhất trong tất cả là Emperor. Mọi người cũng nghĩ rằng nó đẹp nhất.',
+    audio: 'part3/2.wav', tts: 'The biggest penguin of all is the Emperor. People think it is the most handsome, too.'
+  },
+  {
+    en: `3. <input class="fill-input" data-answer="Adelie" placeholder="?"> penguins are <input class="fill-input" data-answer="the strongest" placeholder="(strong)"> swimmers. They are <input class="fill-input" data-answer="the most talented" placeholder="(talented)">, too.`,
+    vi: '3. Chim cánh cụt Adelie là những tay bơi mạnh nhất. Chúng cũng tài năng nhất.',
+    audio: 'part3/3.wav', tts: 'Adelie penguins are the strongest swimmers. They are the most talented, too.'
+  }
+];
+
+// ═══════════════════ DICTIONARY ═══════════════════
+const dictData = {
+  'tallest': { word:'the tallest', pos:'adjective', ipa:'/ˈtɔːlɪst/', meaning:'cao nhất', example:'I\'m the tallest person in my family.', img:'part2/1.jpg',audio:'partD/1.wav' },
+  'greatest': { word:'the greatest', pos:'adjective', ipa:'/ˈɡreɪtɪst/', meaning:'vĩ đại nhất / giỏi nhất', example:'He\'s the greatest soccer player in the world.', img:'part2/2.jpg' ,audio:'partD/2.wav' },
+  'funniest': { word:'the funniest', pos:'adjective', ipa:'/ˈfʌniɪst/', meaning:'hài hước nhất', example:'She\'s the funniest girl in our class.', img:'part2/3.jpg' ,audio:'partD/3.wav' },
+  'most popular': { word:'the most popular', pos:'adjective', ipa:'/ðə moʊst ˈpɒpjʊlər/', meaning:'phổ biến nhất', example:'It\'s the most popular show on TV.', img:'part2/4.jpg' ,audio:'partD/4.wav' },
+  'most famous': { word:'the most famous', pos:'adjective', ipa:'/ðə moʊst ˈfeɪməs/', meaning:'nổi tiếng nhất', example:'They\'re the most famous actors in Hollywood.', img:'part2/5.jpg', audio:'partD/5.wav' },
+  'penguins': { word:'penguins', pos:'noun', ipa:'/ˈpeŋɡwɪnz/', meaning:'chim cánh cụt', example:'Penguins are my favorite birds!', img:'part2/6.jpg',audio:'partD/6.wav' },
+  'the Emperor': { word:'the Emperor penguin', pos:'noun', ipa:'/ðə ˈempərər ˈpeŋɡwɪn/', meaning:'Chim cánh cụt Hoàng đế (loài lớn nhất)', example:'The Emperor is the biggest of all.', img:'part2/7.jpg', audio:'partD/7.wav' },
+  'the Rockhopper': { word:'the Rockhopper penguin', pos:'noun', ipa:'/ðə ˈrɒkhɒpər/', meaning:'Chim cánh cụt Rockhopper (có lông đầu buồn cười)', example:'My favorite is the Rockhopper.', img:'part2/8.jpg', audio:'partD/8.wav' },
+  'the Adelie': { word:'the Adelie penguin', pos:'noun', ipa:'/ðə əˈdeɪli/', meaning:'Chim cánh cụt Adelie (bơi mạnh nhất)', example:'Adelie penguins are the strongest swimmers.', img:'part2/9.jpg', audio:'partD/9.wav' },
+  'coast downhill': { word:'coast downhill', pos:'verb phrase', ipa:'/koʊst ˈdaʊnhɪl/', meaning:'trượt xuống dốc (không cần đạp, dùng trọng lực)', example:'They can coast downhill on their stomachs!', img:'part2/10.jpg', audio:'partD/10.wav' }
+};
+
+let currentDictWord = '';
+
+function openDict(key) {
+  
+  const d = dictData[key];
+  if (!d) return;
+  currentTarget = d;
+  currentDictWord = d.word;
+  document.getElementById('dict-word').textContent = d.word;
+  document.getElementById('dict-pos').textContent = d.pos;
+  document.getElementById('dict-ipa').textContent = d.ipa;
+  document.getElementById('dict-meaning').textContent = '🇻🇳 ' + d.meaning;
+  document.getElementById('dict-example').innerHTML = '📖 ' + d.example;
+  // ✅ FIX AUDIO BUTTON
+  const btn = document.getElementById('dict-audio-btn');
+  btn.onclick = () => playAudio(d.audio, btn);
+  const img = document.getElementById('dict-img');
+  if (d.img) { img.src = d.img; img.style.display = 'block'; img.onerror = () => { img.style.display='none'; }; }
+  else { img.style.display = 'none'; }
+  document.getElementById('dictModal').classList.add('show');
+}
+function closeDict() { document.getElementById('dictModal').classList.remove('show'); }
+// function speakDictWord() { speak(currentDictWord); }
+
+// ═══════════════════ RENDER ═══════════════════
+function renderPart1() {
+  const container = document.getElementById('p1-sentences');
+  container.innerHTML = p1Data.map((s,i) => `
+    <div class="sentence-card" id="p1c${i}">
+      <div class="num">${i+1}</div>
+      <div class="content">
+        <div class="en">${s.en}</div>
+        <div class="vi" id="p1vi${i}">${s.vi}</div>
+        <button class="audio-btn" onclick="playAudio('${s.audio}',this)">
+          <span class="icon">🔊</span> Listen
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderPart2() {
+  const container = document.getElementById('p2-sentences');
+  container.innerHTML = p2Data.map((s,i) => `
+    <div class="fill-card" id="p2c${i}">
+      <div class="en">${s.en}</div>
+      ${s.hint ? `<div class="hint">💡 Hint: ${s.hint}</div>` : ''}
+      <div class="vi" id="p2vi${i}">${s.vi}</div>
+      <button class="audio-btn" onclick="playAudio('${s.audio}',this)">
+        <span class="icon">🔊</span> Listen
+      </button>
+    </div>
+  `).join('');
+}
+
+function renderPart3() {
+  const container = document.getElementById('p3-sentences');
+  container.innerHTML = p3Data.map((s,i) => `
+    <div class="p3-card" id="p3c${i}">
+      <div class="en">${s.en}</div>
+      <div class="vi" id="p3vi${i}">${s.vi}</div>
+      <button class="audio-btn" onclick="playAudio('${s.audio}',this)">
+        <span class="icon">🔊</span> Listen
+      </button>
+    </div>
+  `).join('');
+}
+
+// ═══════════════════ TABS ═══════════════════
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const idx = ['p1','p2','p3'].indexOf(id);
+  document.querySelectorAll('.tab-btn')[idx].classList.add('active');
+}
+
+// ═══════════════════ VI TOGGLE ═══════════════════
+const viState = { p1: false, p2: false, p3: false };
+function toggleVI(part) {
+  viState[part] = !viState[part];
+  const btn = document.getElementById(`vi-btn-${part}`);
+  const prefix = { p1:'p1vi', p2:'p2vi', p3:'p3vi' }[part];
+  const count = { p1: p1Data.length, p2: p2Data.length, p3: p3Data.length }[part];
+  for (let i = 0; i < count; i++) {
+    const el = document.getElementById(`${prefix}${i}`);
+    if (el) el.classList.toggle('show', viState[part]);
+  }
+  btn.textContent = viState[part] ? '🇻🇳 Tắt tiếng Việt' : '🇻🇳 Bật tiếng Việt';
+}
+
+// ═══════════════════ AUDIO ═══════════════════
+// function playAudio(file, ttsText) {
+//   const a = new Audio(file);
+//   a.onerror = () => speak(ttsText);
+//   a.play().catch(() => speak(ttsText));
+// }
+// function speak(text) {
+//   if (!window.speechSynthesis) return;
+//   const u = new SpeechSynthesisUtterance(text);
+//   u.lang = 'en-US'; u.rate = 0.88; u.pitch = 1.05;
+//   speechSynthesis.cancel();
+//   speechSynthesis.speak(u);
+// }
+let currentAudio = null;
+let currentBtn = null;
+function playAudio(src, btn) {
+  // Stop current
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio.currentTime = 0;
+    if (currentBtn) currentBtn.classList.remove('playing');
+  }
+
+  // If same button → stop
+  if (currentBtn === btn) {
+    currentAudio = null;
+    currentBtn = null;
+    return;
+  }
+
+  const audio = new Audio(src);
+  audio.onerror = () => {
+    // fallback to TTS if file not found
+    const text = btn.closest('.dialogue-line, .fill-item')?.querySelector('.line-en, .fill-sentence')?.textContent;
+    if (text) speakEnglish(text);
+    btn.classList.remove('playing');
+    currentBtn = null;
+  };
+  audio.onended = () => {
+    btn.classList.remove('playing');
+    if (currentBtn === btn) currentBtn = null;
+  };
+
+  btn.classList.add('playing');
+  currentAudio = audio;
+  currentBtn = btn;
+  audio.play().catch(() => {
+    // TTS fallback
+    const text = btn.closest('.dialogue-line, .fill-item')?.querySelector('.line-en, .fill-sentence')?.textContent?.replace(/\?\?\?/g, '');
+    if (text) speakEnglish(text);
+    btn.classList.remove('playing');
+    currentBtn = null;
+  });
+}
+// ═══════════════════ CHECK PART 2 ═══════════════════
+function normalize(s) { return s.toLowerCase().replace(/[^a-z ]/g,'').trim(); }
+
+function checkPart(inputs, scoreId) {
+  let correct = 0, total = 0;
+  inputs.forEach(inp => {
+    const answer = normalize(inp.dataset.answer);
+    const val = normalize(inp.value);
+    inp.classList.remove('correct','wrong');
+    if (!val) return;
+    total++;
+    if (val === answer) { inp.classList.add('correct'); correct++; }
+    else { inp.classList.add('wrong'); }
+  });
+  const badge = document.getElementById(scoreId);
+  badge.style.display = 'inline-block';
+  const pct = total ? Math.round(correct/total*100) : 0;
+  badge.textContent = `✅ ${correct}/${total} correct (${pct}%)`;
+}
+
+function checkPart2() {
+  checkPart(document.querySelectorAll('#p2-sentences .fill-input'), 'score2');
+}
+function resetPart2() {
+  document.querySelectorAll('#p2-sentences .fill-input').forEach(i => {
+    i.value=''; i.classList.remove('correct','wrong');
+  });
+  document.getElementById('score2').style.display='none';
+}
+function checkPart3() {
+  checkPart(document.querySelectorAll('#p3-sentences .fill-input'), 'score3');
+}
+function resetPart3() {
+  document.querySelectorAll('#p3-sentences .fill-input').forEach(i => {
+    i.value=''; i.classList.remove('correct','wrong');
+  });
+  document.getElementById('score3').style.display='none';
+}
+
+// close modal on overlay click
+document.getElementById('dictModal').addEventListener('click', function(e){
+  if (e.target === this) closeDict();
+});
+
+// ═══════════════════ INIT ═══════════════════
+renderPart1();
+renderPart2();
+renderPart3();
+</script>
+</body>
+</html>
